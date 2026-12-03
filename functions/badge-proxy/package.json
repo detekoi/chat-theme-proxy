@@ -4,7 +4,7 @@
   "description": "Twitch badge proxy Cloud Functions with Firestore caching",
   "main": "index.js",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24.0.0"
   },
   "dependencies": {
     "@google-cloud/firestore": "^8.0.0",

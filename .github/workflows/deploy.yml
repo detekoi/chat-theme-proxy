@@ -30,7 +30,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
@@ -103,7 +103,7 @@ jobs:
         run: |-
           gcloud functions deploy getGlobalBadges \
             --gen2 \
-            --runtime nodejs22 \
+            --runtime nodejs24 \
             --region ${{ env.GCP_REGION }} \
             --source functions/badge-proxy \
             --entry-point getGlobalBadges \
@@ -115,7 +115,7 @@ jobs:
         run: |-
           gcloud functions deploy getChannelBadges \
             --gen2 \
-            --runtime nodejs22 \
+            --runtime nodejs24 \
             --region ${{ env.GCP_REGION }} \
             --source functions/badge-proxy \
             --entry-point getChannelBadges \
@@ -127,7 +127,7 @@ jobs:
         run: |-
           gcloud functions deploy refreshGlobalCache \
             --gen2 \
-            --runtime nodejs22 \
+            --runtime nodejs24 \
             --region ${{ env.GCP_REGION }} \
             --source functions/badge-proxy \
             --entry-point refreshGlobalCache \
@@ -139,7 +139,7 @@ jobs:
         run: |-
           gcloud functions deploy getCheermotes \
             --gen2 \
-            --runtime nodejs22 \
+            --runtime nodejs24 \
             --region ${{ env.GCP_REGION }} \
             --source functions/badge-proxy \
             --entry-point getCheermotes \
