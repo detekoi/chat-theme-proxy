@@ -41,7 +41,8 @@ app.use(cors({
     return callback(new Error(msg), false);
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  // Last-Event-ID lets the overlay resume the relayed AltStream chat stream.
+  allowedHeaders: ['Content-Type', 'Authorization', 'Last-Event-ID']
 }));
 
 app.use(express.json());
@@ -76,11 +77,13 @@ if (isDevelopment) {
 const sceneConfigRoutes = require('./routes/sceneConfigRoutes');
 const themeLibraryRoutes = require('./routes/themeLibraryRoutes');
 const accountRoutes = require('./routes/accountRoutes');
+const altstreamRelayRoutes = require('./routes/altstreamRelayRoutes');
 app.use('/api', themeRoutes);
 app.use('/api', resourceRoutes);
 app.use('/api', sceneConfigRoutes);
 app.use('/api', themeLibraryRoutes);
 app.use('/api', accountRoutes);
+app.use('/api', altstreamRelayRoutes);
 app.use('/api', testRoutes);
 app.use('/', testRoutes); // Health check at root level
 
